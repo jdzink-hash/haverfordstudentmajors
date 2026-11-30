@@ -1369,6 +1369,23 @@ const OPPORTUNITIES = [
     added: "2026-11-24",
   },
   {
+    id: "physics-astro-lecture-ed-buie",
+    title: "The Invisible Halo of Gas Around Galaxies: Lecture by Ed Buie, PhD",
+    organization: "Department of Physics and Astronomy",
+    type: "Event",
+    majors: ["Astronomy", "Astrophysics", "Physics"],
+    deadline: "2026-12-03",
+    eventDate: "2026-12-03",
+    time: "4:30 PM ET (tea at 4:15)",
+    location: "Sharpless Auditorium (in person)",
+    description: "Ed Buie, Assistant Professor of Astronomy at Vassar College, explores the huge, nearly invisible halos of gas that surround galaxies and supply the material stars form from. The lecture covers how big these halos are, how astronomers detect them, and computer simulations that reveal their lesser-known properties and influences, such as magnetic fields.",
+    eligibility: [
+      "Open to the Haverford community; no registration listed",
+    ],
+    contact: "iwick@haverford.edu",
+    added: "2026-11-30",
+  },
+  {
     id: "hs-leap-conference",
     title: "Haverford LEAP Conference: Leadership, Ethics, Alliances & Practice",
     organization: HOSTED,

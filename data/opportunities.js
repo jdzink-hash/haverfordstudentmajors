@@ -1033,6 +1033,30 @@ const OPPORTUNITIES = [
     added: "2026-10-28",
   },
 
+  // ---------- Summer research ----------
+  {
+    id: "knac-summer-research",
+    title: "KNAC Summer Undergraduate Research Experience in Astronomy",
+    organization: "Keck Northeast Astronomy Consortium (KNAC)",
+    type: "Research",
+    majors: ["Astronomy", "Astrophysics", "Physics", "Mathematics and Statistics"],
+    deadline: "2027-02-10",
+    deadlineNote: "Offers from faculty go out starting March 1.",
+    paid: true,
+    award: "About $5,000 in stipend and housing allowance (varies by host school)",
+    location: "One of the KNAC member colleges (not your own): Colgate, Middlebury, Swarthmore, Vassar, Wellesley, Wesleyan or Williams",
+    description: "Spend about 9 weeks doing astronomy research with a faculty mentor at a northeast liberal arts college. Projects span stars and star formation, exoplanets, quasars and AGN, galaxies and the ISM, cosmology, planetary nebulae, the solar system and more, using observation, spectroscopy, photometry, coding and computation. Participants present their results at the fall KNAC Student Research Symposium; the consortium pays travel for students and mentors.",
+    eligibility: [
+      "Students at a KNAC member school (including Haverford) or Bryn Mawr who haven't received a bachelor's degree by the start of summer",
+      "Majors in astronomy, physics, math, engineering or allied fields, with enough background to do astronomical research",
+      "Apply with the online form plus two letters of recommendation (sent as PDFs to reu@knac.org)",
+      "Faculty can't choose students from their own school, so Haverford students are placed at another member college",
+    ],
+    contact: "reu@knac.org",
+    link: "https://sites.google.com/wellesley.edu/knac/summer-undergraduate-research-experience",
+    added: "2026-12-02",
+  },
+
   // ---------- Employer programs ----------
   {
     id: "jpmc-career-edyou",
@@ -1384,6 +1408,25 @@ const OPPORTUNITIES = [
     ],
     contact: "iwick@haverford.edu",
     added: "2026-11-30",
+  },
+  {
+    id: "havac-hep-demo-day",
+    title: "HAVAC & HEP Demo Day",
+    organization: "Haverford Entrepreneurship & Innovations Program (HEP) · HAVAC",
+    type: "Event",
+    majors: ["All majors"],
+    deadline: "2026-12-03",
+    eventDate: "2026-12-03",
+    time: "5–7 PM ET",
+    location: "DC Bryn Mawr Room (in person)",
+    description: "A casual dinner showcasing projects people have been building across the Bi-Co. Demo days are low-to-no-stakes: teams demo a current build or features of a product, whether through a formal presentation or a quick walkthrough. It doesn't even have to work yet; you can just explain how it should work. Come if you're curious, or bring a project of your own to show off. HEP will also share brief info on the 2027 Summer Innovation Incubator program and application.",
+    eligibility: [
+      "Open to everyone across the Bi-Co, whether you're presenting or just curious",
+      "HEP provides DC passes for students not on the full dining plan",
+      "Walk-ins welcome, but please fill out the interest form so HEP can send a reminder",
+    ],
+    link: "https://docs.google.com/forms/d/e/1FAIpQLSdeXIeOCMo-a14OJhAH4PZ4pyzU7KdsxB_3qowVgY144fOjSg/viewform",
+    added: "2026-12-02",
   },
   {
     id: "hs-leap-conference",

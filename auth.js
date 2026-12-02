@@ -59,7 +59,7 @@ const Auth = (function () {
   }
 
   function emptyProfile(email) {
-    return { email, name: "", majors: [], interests: [], classYear: "", signedUp: [], attended: [] };
+    return { email, name: "", majors: [], interests: [], classYear: "", alerts: false, signedUp: [], attended: [] };
   }
 
   function announce(profile) {

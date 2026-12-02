@@ -103,6 +103,15 @@
         </section>
 
         <section class="drawer-section">
+          <h3>Email alerts</h3>
+          <p id="alerts-status" class="alerts-status"></p>
+          <div class="save-row">
+            <button type="button" id="alerts-on" class="secondary-btn">Email me new matches</button>
+            <button type="button" id="alerts-off" class="link-btn" hidden>Turn off alerts</button>
+          </div>
+        </section>
+
+        <section class="drawer-section">
           <h3>Signed up <span id="signed-up-count" class="count-pill">0</span></h3>
           <ul id="signed-up-list" class="track-list"></ul>
         </section>
@@ -201,6 +210,7 @@
   <script src="data/opportunities.js"></script>
   <script src="auth.js"></script>
   <script src="calendar.js"></script>
+  <script src="alerts.js"></script>
   <script src="profile.js"></script>
   <script src="app.js"></script>
 </body>

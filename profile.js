@@ -32,6 +32,9 @@ const ProfileUI = (function () {
     interests: $("profile-interests"),
     year: $("profile-year"),
     saved: $("profile-saved"),
+    alertsStatus: $("alerts-status"),
+    alertsOn: $("alerts-on"),
+    alertsOff: $("alerts-off"),
     signedUpList: $("signed-up-list"),
     signedUpCount: $("signed-up-count"),
     attendedList: $("attended-list"),
@@ -168,7 +171,7 @@ const ProfileUI = (function () {
   els.form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const majors = [els.major1.value, els.major2.value].filter(Boolean);
-    await Auth.update({
+    const profile = await Auth.update({
       name: els.name.value.trim(),
       majors: Array.from(new Set(majors)),
       interests: interestBoxes().filter((b) => b.checked).map((b) => b.value),
@@ -176,7 +179,50 @@ const ProfileUI = (function () {
     });
     els.saved.hidden = false;
     setTimeout(() => { els.saved.hidden = true; }, 2500);
+    // Keep email alerts in step with the new majors and interests.
+    if (profile.alerts && Alerts.enabled) Alerts.subscribe(profile).catch(() => {});
   });
+
+  // ---------- Email alerts ----------
+
+  let alertsNotice = "";
+
+  function renderAlerts(profile) {
+    const hasPrefs = profile.majors.length || profile.interests.length;
+    els.alertsOn.hidden = profile.alerts;
+    els.alertsOff.hidden = !profile.alerts;
+    els.alertsOn.disabled = !Alerts.enabled || !hasPrefs;
+    if (!Alerts.enabled) {
+      els.alertsStatus.textContent = "Email alerts for new matching listings are coming soon.";
+    } else if (alertsNotice) {
+      els.alertsStatus.textContent = alertsNotice;
+    } else if (profile.alerts) {
+      els.alertsStatus.textContent = `Alerts are on. New listings that match your majors or interests are emailed to ${profile.email} once a day.`;
+    } else if (!hasPrefs) {
+      els.alertsStatus.textContent = "Add a major or interests above and save, then turn on alerts.";
+    } else {
+      els.alertsStatus.textContent = "Get an email when a new listing matches your majors or interests.";
+    }
+  }
+
+  async function setAlerts(on) {
+    const profile = Auth.current();
+    if (!Alerts.enabled || !profile) return;
+    els.alertsOn.disabled = true;
+    try {
+      await (on ? Alerts.subscribe(profile) : Alerts.unsubscribe(profile));
+      alertsNotice = on
+        ? `Almost done: check ${profile.email} for a confirmation email and click the link to start alerts.`
+        : "Alerts are off. You won't get any more emails.";
+      await Auth.update({ alerts: on });
+    } catch {
+      alertsNotice = "Couldn't reach the alerts service. Check your connection and try again.";
+      renderAlerts(profile);
+    }
+  }
+
+  els.alertsOn.addEventListener("click", () => setAlerts(true));
+  els.alertsOff.addEventListener("click", () => setAlerts(false));
 
   // ---------- Event tracking ----------
 
@@ -302,6 +348,8 @@ const ProfileUI = (function () {
   els.deleteBtn.addEventListener("click", () => {
     if (els.deleteBtn.dataset.confirm) {
       clearTimeout(deleteTimer);
+      const profile = Auth.current();
+      if (profile.alerts && Alerts.enabled) Alerts.unsubscribe(profile).catch(() => {});
       Auth.deleteAccount();
       return;
     }
@@ -342,6 +390,7 @@ const ProfileUI = (function () {
       interestBoxes().forEach((b) => { b.checked = profile.interests.includes(b.value); });
       els.year.value = profile.classYear;
     }
+    renderAlerts(profile);
     renderSignedUp(profile);
     renderAttended(profile);
   }

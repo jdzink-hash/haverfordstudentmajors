@@ -121,6 +121,20 @@ function sendNewMatches() {
   markSeen(fresh.map((o) => o.id));
 }
 
+// Run from the editor to email yourself a sample digest of the newest open
+// listings. It doesn't change the Sheet or affect real subscribers.
+function sendTestDigest() {
+  const site = loadSite();
+  const today = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd");
+  const newest = site.OPPORTUNITIES
+    .filter((o) => !/^\d{4}-\d{2}-\d{2}$/.test(o.deadline) || o.deadline >= today)
+    .sort((a, b) => (b.added || "").localeCompare(a.added || ""))
+    .slice(0, 3);
+  const me = Session.getEffectiveUser().getEmail();
+  sendDigest({ email: me, token: "test" }, newest.map((o) => ({ o, why: "Test email: newest listing on FordFutures" })));
+  console.log(`Sent a test digest with ${newest.length} listings to ${me}.`);
+}
+
 // ---------- Matching (mirrors app.js on the site) ----------
 
 function interestPatterns(interests) {

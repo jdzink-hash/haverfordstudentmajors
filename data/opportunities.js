@@ -1056,6 +1056,28 @@ const OPPORTUNITIES = [
     link: "https://sites.google.com/wellesley.edu/knac/summer-undergraduate-research-experience",
     added: "2026-12-02",
   },
+  {
+    id: "summit-at-wharton",
+    title: "Summit@Wharton: Exploring Doctoral Research in Business",
+    organization: "The Wharton School, University of Pennsylvania",
+    type: "Event",
+    majors: ["Economics", "Mathematics and Statistics", "Psychology", "Computer Science", "Political Science", "Sociology"],
+    classYears: ["First-year", "Sophomore", "Junior", "Senior"],
+    deadline: "2027-01-25",
+    deadlineNote: "Needs one recommendation from a faculty member or advisor.",
+    eventDate: "2027-04-08",
+    location: "Wharton School, Philadelphia, PA (April 8–9, 2027)",
+    paid: false,
+    cost: "Free, including travel and accommodations",
+    description: "A two-day program for undergraduates curious about doctoral-level business research and a career in academia. Take part in doctoral-level research exercises, attend a master class with Wharton faculty, hear from Wharton PhD students about their paths, and get practical advice on graduate school and applying. Now in its 13th year, Summit has 380+ alumni who went on to doctoral programs at Duke, Emory, Harvard, Boston University, Oxford, INSEAD, Penn, LSE and Yale.",
+    eligibility: [
+      "Undergraduates in economics, finance, accounting, statistics, math, psychology, computer science, political science, sociology, engineering and related fields",
+      "No business background required, just strong quantitative skills and curiosity",
+      "Apply online with one recommendation from a faculty member or advisor",
+    ],
+    link: "https://doctoral.wharton.upenn.edu/summit/",
+    added: "2026-12-17",
+  },
 
   // ---------- Employer programs ----------
   {
